@@ -1,0 +1,198 @@
+# Configuración general de la línea (formato extendido)
+format = """
+[░▒▓](fg:#a0a0a0)\
+$os\
+[](bg:#757575 fg:#a0a0a0)\
+$directory\
+[](bg:#4a4a4a fg:#757575)\
+$git_branch\
+$git_status\
+[](bg:#2b2b2b fg:#4a4a4a)\
+$nodejs$docker_context\
+[](bg:#141414 fg:#2b2b2b)\
+$time\
+[▓▒░](fg:#141414)\
+$character"""
+
+# ==========================
+# 1. SISTEMA OPERATIVO Y RUTA
+# ==========================
+[os]
+disabled = false
+style = "bg:#a0a0a0 fg:#000000"
+
+[os.symbols]
+Windows = "󰍲 "
+Macos    = " "
+Linux    = " "
+Ubuntu   = " "
+Arch     = " "
+Debian   = " "
+
+# ==========================
+# 2. USUARIO
+# ==========================
+[username]
+show_always = true
+style_user  = "bg:#16213e fg:#a8dadc"
+style_root  = "bg:#16213e fg:#e94560"
+format      = "[ 󰀄 $user ]($style)"
+
+# ==========================
+# 3. DIRECTORIO
+# ==========================
+[directory]
+style = "bg:#757575 fg:#ffffff"
+home_symbol = "C:\\Users\\milig     " 
+format = "[   ${path}]($style)" 
+truncation_symbol = "…/"
+truncation_length = 10 
+fish_style_pwd_dir_length = 0
+
+[directory.substitutions]
+"Documents" = "󰈙 Documentos"
+"Downloads" = " Descargas"
+"Music" = " Música"
+"Pictures" = " Imágenes"
+"Desktop" = " Escritorio"
+"PodStream" = "🎙️ PodStream" # Ejemplo de customización de proyectos
+
+# ==========================
+# 4. GIT
+# ==========================
+[git_branch]
+symbol = " "
+style = "bg:#4a4a4a fg:#ffffff"
+format = "[\[$symbol$branch\]]($style) "
+truncation_length = 18
+truncation_symbol = "…"
+
+[git_status]
+style = "bg:#4a4a4a fg:#ffffff"
+format = '([$all_status$ahead_behind ]($style) )'
+conflicted = "⚡"
+ahead      = "⇡${count} "
+behind     = "⇣${count} "
+diverged   = "⇕⇡${ahead_count}⇣${behind_count} "
+untracked  = "?${count} "
+stashed    = "≡ "
+modified   = "!${count} "
+staged     = "+${count} "
+renamed    = "»${count} "
+deleted    = "✘${count} "
+
+# ==========================
+# 3. HERRAMIENTAS DEV (Node, Docker)
+# ==========================
+[nodejs]
+symbol = " "
+style = "bg:#2b2b2b fg:#68a063" # Icono verde clásico de Node
+format = '[ $symbol($version) ]($style)'
+
+[c]
+symbol = " "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[cpp]
+symbol = " "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[docker_context]
+symbol = " "
+style = "bg:#06969A"
+format = '[ $symbol $context ]($style)'
+
+[elixir]
+symbol = " "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[elm]
+symbol = " "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[golang]
+symbol = " "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[gradle]
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[haskell]
+symbol = " "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[java]
+symbol = " "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[julia]
+symbol = " "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[nim]
+symbol = "󰆥 "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[rust]
+symbol = ""
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[scala]
+symbol = " "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+# ==========================
+# 6. DURACIÓN Y HORA
+# ==========================
+[cmd_duration]
+min_time          = 2_000
+style             = "bg:#0d0d0d fg:#f7c948"
+format            = "[ 󱦟 $duration ]($style)"
+show_milliseconds = false
+
+[time]
+disabled = false
+time_format = "%R" # Formato Hora:Minuto
+style = "bg:#141414 fg:#a0a0a0"
+format = '[  $time ]($style)' # Usamos un reloj en lugar del corazón para mantener el estilo tech
+
+# ==========================
+# 7. PROMPT CHARACTER
+# ==========================
+[character]
+success_symbol = " \n[󱞪](bold #ffffff) "
+error_symbol = " \n[󱞪](bold #ff0000) "
+
+# ==========================
+# 8. EXTRAS
+# ==========================
+[battery]
+full_symbol        = "󰁹 "
+charging_symbol    = "󰂄 "
+discharging_symbol = "󰂃 "
+unknown_symbol     = "󰁽 "
+empty_symbol       = "󰂎 "
+format             = "[$symbol$percentage ]($style)"
+ 
+[[battery.display]]
+threshold = 20
+style     = "bold fg:#e94560"
+ 
+[[battery.display]]
+threshold = 50
+style     = "fg:#f7c948"
+ 
+[line_break]
+disabled = false
